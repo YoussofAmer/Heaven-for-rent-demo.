@@ -16,6 +16,9 @@ var _misses := 0
 var _changes: Array[float] = []
 var _drift_total := 0.0
 var _drift_samples := 0
+## The most the slow track was ever out of step with its notes, in seconds.
+var _slow_error := 0.0
+var _slow_samples := 0
 
 @onready var _game: RhythmGame = preload("res://scenes/rhythm_game.tscn").instantiate()
 
@@ -41,6 +44,12 @@ func _process(_delta: float) -> void:
 	if now > 1.0 and manager.clock.player.playing:
 		_drift_total += absf(manager.clock.get_audio_time() - now)
 		_drift_samples += 1
+	if manager.is_breathing() and now > _changes[0] + 1.0:
+		_slow_error = maxf(_slow_error, absf(manager.clock.player.get_playback_position()
+				- manager.slow_player.get_playback_position() - manager._slow_shift))
+		_slow_samples += 1
+		_check(manager.slow_player.volume_linear > 0.99 and manager.clock.player.volume_linear < 0.01,
+				"only the slow track is heard during a breath")
 	if not _bot_enabled:
 		return
 	if _changes.is_empty() and now >= BREATH_AT:
@@ -60,6 +69,10 @@ func _test_breath() -> void:
 	# An average, because single audio readings jitter.
 	var drift := _drift_total / maxi(_drift_samples, 1)
 	_check(_drift_samples > 0 and drift < 0.02, "the clock follows the audio (off by %.3fs)" % drift)
+	_check(_slow_samples > 0 and _slow_error < 0.03,
+			"the slow track matches its notes (off by %.3fs)" % _slow_error)
+	_check(not _game.manager.slow_player.playing and _game.manager.clock.player.volume_linear > 0.99,
+			"the fast track returns after a breath")
 	_check(_changes.size() == 2, "the map changes twice (%d)" % _changes.size())
 	if _changes.size() != 2:
 		return
@@ -73,7 +86,8 @@ func _test_breath() -> void:
 		return note.time_position < start or note.time_position >= end).size()
 	var fast_hits := _hits.filter(func(note: RhythmNote) -> bool: return note.button_id == 1).size()
 	_check(fast_hits == expected, "no fast notes are lost (%d of %d)" % [fast_hits, expected])
-	print("breath %.3fs, average drift %.4fs, %d hits" % [_changes[1] - start, drift, _hits.size()])
+	print("breath %.3fs, average drift %.4fs, slow track off by %.4fs, %d hits" % [
+			_changes[1] - start, drift, _slow_error, _hits.size()])
 
 
 func _test_failure() -> void:
@@ -89,7 +103,8 @@ func _make_song(length: float) -> RhythmSong:
 	var data := PackedByteArray()
 	data.resize(int(length * 22050))
 	silence.data = data
-	song.stream = silence
+	song.fast_stream = silence
+	song.slow_stream = silence
 	var fast: Array = []
 	var slow: Array = []
 	for i in range(2, int(length * 4) - 2):

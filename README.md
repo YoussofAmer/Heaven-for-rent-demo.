@@ -52,31 +52,35 @@ Text can use BBCode (`[i]`, `[b]`, `[color=red]`) and show variables with `{trus
 
 ### Charts
 
-A chart has two maps for the same song. Each note is `[beat, button]` or `[beat, button, ACCENT]`:
+A chart has two tracks, each with its own map. Each note is `[beat, button]` or `[beat, button, ACCENT]`:
 
-    const FAST_BPM := 140.0
-    const SLOW_BPM := 70.0
+    const FAST_MUSIC := "res://assets/music/fast.mp3"
+    const FAST_BPM := 125.0
+    const FAST_OFFSET := 0.0
+    const SLOW_MUSIC := "res://assets/music/slow.mp3"
+    const SLOW_BPM := 112.5
+    const SLOW_OFFSET := 0.0
 
     const FAST_MAP := [
         [4, 1, ACCENT], [5, 3], [6, 2],          # quarter notes
-        [68, 1], [68.25, 3], [68.5, 2],          # 16th notes
-        [72, 4], [72.333, 3], [72.667, 2],       # triplet
+        [68, 1], [68.25, 3], [68.5, 2],          # straight 16th notes
+        [72, 4], [72.333, 3], [72.5, 2],         # swung 16th notes
     ]
     const SLOW_MAP := [
         [2, 1, ACCENT], [3, 3], [4, 2],
     ]
 
-Beats become seconds with `OFFSET + beat * 60 / BPM`. A breath can start at any time, so `SLOW_MAP` must cover the whole song. Keep `SLOW_BPM` at half of `FAST_BPM` so its notes stay on the music's beat.
+Beats become seconds with `OFFSET + beat * 60 / BPM`, counted from the start of that map's own track. The two tracks can differ in length and tempo, but the slow one must last at least 15 seconds.
 
 ### Using your own track
 
-1. Put the audio in `assets/music/`, with looping turned off in its import settings.
-2. Copy `songs/tired_mailman.gd`, then set `MUSIC`, `FAST_BPM`, `SLOW_BPM` and `OFFSET` (seconds of audio before the first beat).
+1. Put both tracks in `assets/music/`, with looping turned off in its import settings.
+2. Copy `songs/tired_mailman.gd`, then set the music, BPM and offset (seconds of audio before the first beat) of each track.
 3. Rewrite both maps, and start it from the story with `@order <file name>`.
 
 ### Rules
 
-- `take_a_breath()` swaps to the slow map for 15 seconds of song time, then returns to the fast map. The music keeps its speed. Calling it during a breath does nothing.
+- `take_a_breath()` swaps to the slow track and map for 15 seconds, then returns to the fast ones. The fast track keeps running silently, so a breath skips 15 seconds of it. Each breath continues the slow track where the last one stopped, and restarts it when less than 15 seconds are left. Calling it during a breath does nothing.
 - The order succeeds at 60% accuracy. Change **Success Accuracy** and **Approach Time** on the `RhythmManager` node in `scenes/rhythm_game.tscn`; the timing windows are constants in its script.
 
 ## Adding content

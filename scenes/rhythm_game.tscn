@@ -13,13 +13,17 @@ script = ExtResource("2")
 [node name="Music" type="AudioStreamPlayer" parent="."]
 bus = &"Music"
 
+[node name="SlowMusic" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
 [node name="SongClock" type="Node" parent="." node_paths=PackedStringArray("player")]
 script = ExtResource("3")
 player = NodePath("../Music")
 
-[node name="RhythmManager" type="Node" parent="." node_paths=PackedStringArray("clock")]
+[node name="RhythmManager" type="Node" parent="." node_paths=PackedStringArray("clock", "slow_player")]
 script = ExtResource("4")
 clock = NodePath("../SongClock")
+slow_player = NodePath("../SlowMusic")
 
 [node name="Box" type="PanelContainer" parent="." node_paths=PackedStringArray("manager")]
 anchors_preset = 7

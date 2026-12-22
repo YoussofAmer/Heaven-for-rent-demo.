@@ -1,10 +1,12 @@
 class_name RhythmSong
 extends Resource
-## A track with its two beatmaps. Charts are written in beats (see songs/tired_mailman.gd)
+## A fast and a slow track, each with its own beatmap. Charts are written in beats (see songs/tired_mailman.gd)
 ## and converted to seconds here.
 
-@export var stream: AudioStream
+@export var fast_stream: AudioStream
+@export var slow_stream: AudioStream
 @export var fast_map: Array[RhythmNote] = []
+## Times count from the start of the slow track.
 @export var slow_map: Array[RhythmNote] = []
 
 
@@ -12,9 +14,10 @@ extends Resource
 static func from_chart(chart: Script) -> RhythmSong:
 	var data := chart.get_script_constant_map()
 	var song := RhythmSong.new()
-	song.stream = load(data.MUSIC)
-	song.fast_map = build_map(data.FAST_MAP, data.FAST_BPM, data.OFFSET)
-	song.slow_map = build_map(data.SLOW_MAP, data.SLOW_BPM, data.OFFSET)
+	song.fast_stream = load(data.FAST_MUSIC)
+	song.slow_stream = load(data.SLOW_MUSIC)
+	song.fast_map = build_map(data.FAST_MAP, data.FAST_BPM, data.FAST_OFFSET)
+	song.slow_map = build_map(data.SLOW_MAP, data.SLOW_BPM, data.SLOW_OFFSET)
 	return song
 
 
@@ -32,15 +35,22 @@ static func build_map(rows: Array, bpm: float, offset := 0.0) -> Array[RhythmNot
 ## Returns a description of each mistake in the song.
 func get_errors() -> PackedStringArray:
 	var errors: PackedStringArray = []
+	errors.append_array(_get_map_errors("FAST", fast_map, fast_stream))
+	errors.append_array(_get_map_errors("SLOW", slow_map, slow_stream))
+	return errors
+
+
+static func _get_map_errors(
+		speed: String, map: Array[RhythmNote], stream: AudioStream) -> PackedStringArray:
+	var errors: PackedStringArray = []
+	var map_name := speed + "_MAP"
 	if not stream:
-		errors.append("the music is missing")
-	for map: Array[RhythmNote] in [fast_map, slow_map]:
-		var map_name := "FAST_MAP" if map == fast_map else "SLOW_MAP"
-		if map.is_empty():
-			errors.append(map_name + " is empty")
-		for note in map:
-			if note.button_id < 1 or note.button_id > 4:
-				errors.append("%s has a note on button %d" % [map_name, note.button_id])
-			if note.time_position < 0.0 or (stream and note.time_position > stream.get_length()):
-				errors.append("%s has a note at %.2fs, outside the music" % [map_name, note.time_position])
+		errors.append(speed + "_MUSIC is missing")
+	if map.is_empty():
+		errors.append(map_name + " is empty")
+	for note in map:
+		if note.button_id < 1 or note.button_id > 4:
+			errors.append("%s has a note on button %d" % [map_name, note.button_id])
+		if note.time_position < 0.0 or (stream and note.time_position > stream.get_length()):
+			errors.append("%s has a note at %.2fs, outside the music" % [map_name, note.time_position])
 	return errors
