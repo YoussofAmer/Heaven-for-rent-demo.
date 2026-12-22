@@ -31,6 +31,7 @@ func _ready() -> void:
 	_game.manager.map_changed.connect(
 			func(_is_slow: bool) -> void: _changes.append(_game.manager.clock.time))
 	await _test_breath()
+	await _test_breath_at_end()
 	await _test_failure()
 	print("FAILED: %d" % _failures if _failures else "All rhythm tests passed.")
 	get_tree().quit(1 if _failures else 0)
@@ -88,6 +89,14 @@ func _test_breath() -> void:
 	_check(fast_hits == expected, "no fast notes are lost (%d of %d)" % [fast_hits, expected])
 	print("breath %.3fs, average drift %.4fs, slow track off by %.4fs, %d hits" % [
 			_changes[1] - start, drift, _slow_error, _hits.size()])
+
+
+## The song ends during the breath, while more slow notes are still to come.
+func _test_breath_at_end() -> void:
+	_changes.clear()
+	_misses = 0
+	await _game.play(_make_song(6.0))
+	_check(_misses == 0, "notes after the end of the song are not misses (%d)" % _misses)
 
 
 func _test_failure() -> void:

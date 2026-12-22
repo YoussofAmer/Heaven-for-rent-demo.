@@ -54,10 +54,10 @@ Text can use BBCode (`[i]`, `[b]`, `[color=red]`) and show variables with `{trus
 
 A chart has two tracks, each with its own map. Each note is `[beat, button]` or `[beat, button, ACCENT]`:
 
-    const FAST_MUSIC := "res://assets/music/fast.mp3"
+    const FAST_MUSIC := "res://assets/music/tired_mailman.mp3"
     const FAST_BPM := 125.0
     const FAST_OFFSET := 0.0
-    const SLOW_MUSIC := "res://assets/music/slow.mp3"
+    const SLOW_MUSIC := "res://assets/music/calm.mp3"
     const SLOW_BPM := 112.5
     const SLOW_OFFSET := 0.0
 

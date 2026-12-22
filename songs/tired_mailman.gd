@@ -9,13 +9,13 @@ extends RefCounted
 const ACCENT := RhythmNote.Type.ACCENT
 
 ## Plays by default, with FAST_MAP.
-const FAST_MUSIC := "res://assets/music/fast.mp3"
+const FAST_MUSIC := "res://assets/music/tired_mailman.mp3"
 const FAST_BPM := 125.0
 ## Seconds of audio before beat 0.
 const FAST_OFFSET := 0.0
 
 ## Plays while the player takes a breath, with SLOW_MAP.
-const SLOW_MUSIC := "res://assets/music/slow.mp3"
+const SLOW_MUSIC := "res://assets/music/calm.mp3"
 const SLOW_BPM := 112.5
 const SLOW_OFFSET := 0.0
 

@@ -120,7 +120,9 @@ func take_a_breath() -> void:
 	_start_slow_music()
 	# The return is decided here too, by note time. That makes the swap back exact, and lets
 	# the first fast notes scroll in early instead of popping up when the breath ends.
-	_queue = _get_slow_notes(now + SWAP_GRACE, _breath_end)
+	# Slow notes due after the fast track ends could never be hit, so leave them out.
+	var last_hit_time := _song.fast_stream.get_length() - GOOD_WINDOW
+	_queue = _get_slow_notes(now + SWAP_GRACE, minf(_breath_end, last_hit_time))
 	_queue.append_array(_notes_between(_song.fast_map, _breath_end, INF))
 	_next = 0
 	_active.clear()
