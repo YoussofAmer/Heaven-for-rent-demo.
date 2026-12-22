@@ -149,7 +149,7 @@ func _say(command: Dictionary) -> void:
 			text_box.finish()
 
 	var waited := 0.0
-	var auto_time: float = GameState.settings.auto_delay + text.length() * 0.03
+	var auto_time: float = GameState.settings.auto_delay + _strip_tags(text).length() * 0.03
 	while not _take_advance():
 		waited += await tick
 		if _can_skip(seen) and waited >= SKIP_DELAY:
@@ -183,7 +183,7 @@ func _choose(command: Dictionary) -> String:
 
 	for option in available:
 		var button := Button.new()
-		button.text = _fill_in(option.text)
+		_set_choice_text(button, option.text)
 		button.custom_minimum_size = Vector2(900, 80)
 		button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		button.pressed.connect(func() -> void: choice_made.emit(option.target))
@@ -230,9 +230,25 @@ func _set_variable(command: Dictionary) -> void:
 			GameState.variables[command.name] -= value
 
 
-## Replaces {variable} with its value.
+## Buttons cannot colour part of their text, so a label on top shows any highlights.
+func _set_choice_text(button: Button, text: String) -> void:
+	if StoryScript.apply_highlights(text) == text:
+		button.text = _fill_in(text)
+		return
+	var label := RichTextLabel.new()
+	label.bbcode_enabled = true
+	label.text = _fill_in(text)
+	label.scroll_active = false
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	button.add_child(label)
+
+
+## Colours *highlights* and replaces {variable} with its value.
 func _fill_in(text: String) -> String:
-	return text.format(GameState.variables)
+	return StoryScript.apply_highlights(text).format(GameState.variables)
 
 
 func _strip_tags(text: String) -> String:

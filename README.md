@@ -46,6 +46,8 @@ Every `.txt` file in `story/` is loaded, and a new game begins at the label `sta
 | `@jump label` | Jump |
 | `@end` | Return to the title screen |
 
+Put asterisks around a word or sentence to show it in red: `mailman: Bring me the *old key*.` The asterisks must touch the text. This works in narration, dialogue and choices (`* Take the *key* -> take_key`). The colour is `HIGHLIGHT_COLOR` in `scripts/story_script.gd`.
+
 Text can use BBCode (`[i]`, `[b]`, `[color=red]`) and show variables with `{trust}`.
 
 ## The rhythm game

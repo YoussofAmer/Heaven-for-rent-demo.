@@ -12,6 +12,7 @@ func _ready() -> void:
 	GameState.save_dir = "user://test_saves"
 	GameState.settings.skip_unseen = true
 	_test_parser()
+	_test_highlights()
 	_test_story_files()
 	await _test_save_and_load()
 	for file in DirAccess.get_files_at(GameState.save_dir):
@@ -30,6 +31,21 @@ func _test_parser() -> void:
 	_check(story.commands[2].options.size() == 2, "choices are grouped")
 	_check(story.commands[2].options[0].condition == "a > 0", "choice condition")
 	_check(story.errors.size() == 3, "bad label, command and variable are reported")
+
+
+func _test_highlights() -> void:
+	var red := "[color=#%s]" % StoryScript.HIGHLIGHT_COLOR
+	_check(StoryScript.apply_highlights("The *old key* and *map*.")
+			== "The %sold key[/color] and %smap[/color]." % [red, red], "*text* is highlighted")
+	_check(StoryScript.apply_highlights("2 * 3 * 4") == "2 * 3 * 4", "spaced asterisks are kept")
+	var story := StoryScript.new()
+	story.parse("=== start\n*Run!* he said.\n*Everything is lost.*\nyou: A *key*?\n* Take the *key* -> start\n*Leave -> start")
+	_check(story.errors.is_empty(), "highlights are not mistaken for choices")
+	_check(story.commands[0].type == "say" and story.commands[1].type == "say",
+			"a line can start with a highlight")
+	_check(story.commands[2].speaker == "you", "dialogue can have a highlight")
+	_check(story.commands[3].options.size() == 2 and story.commands[3].options[0].text == "Take the *key*",
+			"a choice can have a highlight")
 
 
 func _test_story_files() -> void:

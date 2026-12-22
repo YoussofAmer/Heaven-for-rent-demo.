@@ -11,7 +11,7 @@ Past midnight. The neon hums louder than the customers do.
 @show mailman neutral center
 mailman: ...You're open. Oh, thank goodness.
 mailman [sad]: Sorry. I'm a mailman. A very, very tired mailman.
-mailman: Four hundred letters today, and every one of them was uphill.
+mailman: Four hundred letters today, and every one of them was *uphill*.
 * "Sit down. It's quiet tonight." -> sit
 * "What can I get you?" -> order
 

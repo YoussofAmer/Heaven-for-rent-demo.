@@ -2,11 +2,17 @@ class_name StoryScript
 extends RefCounted
 ## Parses story text files into a flat list of commands. See README.md for the syntax.
 
+## The colour of *highlighted* text.
+const HIGHLIGHT_COLOR := "ff4040"
+
 var commands: Array[Dictionary] = []
 var labels: Dictionary[String, int] = {}
 ## Starting values, declared with "@var name = value". The order_ ones are set by "@order".
 var variables: Dictionary = {"order_success": false, "order_accuracy": 0}
 var errors: PackedStringArray = []
+
+## Text between two asterisks that touch it, so "* choice" and "2 * 3" are not highlights.
+static var _highlight := RegEx.create_from_string("\\*([^\\s*](?:[^*]*[^\\s*])?)\\*")
 
 var _dialogue := RegEx.create_from_string("^(\\w+)(?:\\s*\\[(\\w+)\\])?:\\s+(.+)$")
 var _choice := RegEx.create_from_string("^\\*\\s*(.+?)(?:\\s*\\{if\\s+(.+?)\\})?\\s*->\\s*(\\w+)$")
@@ -37,6 +43,11 @@ static func evaluate(text: String, values: Dictionary) -> Variant:
 	return result
 
 
+## Turns *text* into coloured BBCode.
+static func apply_highlights(text: String) -> String:
+	return _highlight.sub(text, "[color=#%s]$1[/color]" % HIGHLIGHT_COLOR, true)
+
+
 func parse(source: String, file := "story") -> void:
 	var line_number := 0
 	for raw_line in source.split("\n"):
@@ -49,7 +60,7 @@ func parse(source: String, file := "story") -> void:
 			_parse_label(line.trim_prefix("===").strip_edges(), where)
 		elif line.begins_with("@"):
 			_parse_command(line.substr(1), where)
-		elif line.begins_with("*"):
+		elif line.begins_with("*") and not _starts_with_highlight(line):
 			_parse_choice(line, where)
 		else:
 			_parse_text(line, where)
@@ -94,6 +105,11 @@ func validate() -> void:
 					_check_target(option.target, where)
 					if option.condition:
 						_check_expression(option.condition, where)
+
+
+func _starts_with_highlight(line: String) -> bool:
+	var found := _highlight.search(line)
+	return found != null and found.get_start() == 0
 
 
 func _parse_label(label: String, where: String) -> void:
