@@ -5,7 +5,7 @@
 
 === start
 @bg cafe
-@music calm
+@music cafe_theme
 Past midnight. The neon hums louder than the customers do.
 @sfx chime
 @show mailman neutral center
@@ -25,7 +25,7 @@ mailman [neutral]: One coffee, please. Strong enough to deliver itself.
 you: Coming right up.
 # Plays songs/tired_mailman.gd, then sets order_success and order_accuracy.
 @order tired_mailman
-@music calm
+@music cafe_theme
 @if order_success -> served
 @jump spilled
 

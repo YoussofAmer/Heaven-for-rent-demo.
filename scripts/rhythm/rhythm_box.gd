@@ -27,8 +27,8 @@ func _ready() -> void:
 	manager.note_spawned.connect(_on_note_spawned)
 	manager.note_hit.connect(_on_note_hit)
 	manager.note_missed.connect(_on_note_missed)
-	manager.notes_cleared.connect(_clear_notes)
 	manager.button_pressed.connect(func(id: int) -> void: _zones[id - 1].show_press())
+	manager.breath_taken.connect(_fade_border.bind(BREATH_BORDER))
 	manager.map_changed.connect(_on_map_changed)
 	_breath_button.pressed.connect(manager.take_a_breath)
 	hide()
@@ -43,8 +43,12 @@ func _process(_delta: float) -> void:
 	_combo.text = "Combo %d" % manager.combo
 	_accuracy.text = "Brew %d%%" % roundi(manager.get_accuracy() * 100.0)
 	_breath_button.disabled = manager.is_breathing()
-	_breath_button.text = ("Breathe... %d" % ceili(manager.get_breath_left())
-			if manager.is_breathing() else "[Space]\nTake a breath")
+	if manager.is_breath_waiting():
+		_breath_button.text = "Breathe in..."
+	elif manager.is_breathing():
+		_breath_button.text = "Breathe... %d" % ceili(manager.get_breath_left())
+	else:
+		_breath_button.text = "[Space]\nTake a breath"
 
 
 func open() -> void:
@@ -109,8 +113,12 @@ func _on_note_missed(note: RhythmNote) -> void:
 
 
 func _on_map_changed(is_slow: bool) -> void:
-	create_tween().tween_property(
-			self, "self_modulate", BREATH_BORDER if is_slow else Color.WHITE, 0.2)
+	if not is_slow:
+		_fade_border(0.2, Color.WHITE)
+
+
+func _fade_border(time: float, color: Color) -> void:
+	create_tween().tween_property(self, "self_modulate", color, time)
 
 
 func _show_judgement(text: String, color: Color) -> void:

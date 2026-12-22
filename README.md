@@ -80,7 +80,7 @@ Beats become seconds with `OFFSET + beat * 60 / BPM`, counted from the start of 
 
 ### Rules
 
-- `take_a_breath()` swaps to the slow track and map for 15 seconds, then returns to the fast ones. The fast track keeps running silently, so a breath skips 15 seconds of it. Each breath continues the slow track where the last one stopped, and restarts it when less than 15 seconds are left. Calling it during a breath does nothing.
+- `take_a_breath()` swaps to the slow track and map for about 15 seconds, then returns to the fast ones. The slow track starts on the first beat after the notes already on screen have been played, 1 to 2 seconds after the button press, and the fast one returns on a beat too. The fast track keeps running silently, so a breath skips that part of it. Each breath continues the slow track where the last one stopped, and restarts it when less than 15 seconds are left. Calling it during a breath, or just before the song ends, does nothing.
 - The order succeeds at 60% accuracy. Change **Success Accuracy** and **Approach Time** on the `RhythmManager` node in `scenes/rhythm_game.tscn`; the timing windows are constants in its script.
 
 ## Adding content

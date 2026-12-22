@@ -5,6 +5,11 @@ extends Resource
 
 @export var fast_stream: AudioStream
 @export var slow_stream: AudioStream
+## Used to change tracks on a beat. Offsets are the seconds of audio before beat 0.
+@export var fast_bpm := 120.0
+@export var fast_offset := 0.0
+@export var slow_bpm := 120.0
+@export var slow_offset := 0.0
 @export var fast_map: Array[RhythmNote] = []
 ## Times count from the start of the slow track.
 @export var slow_map: Array[RhythmNote] = []
@@ -16,6 +21,10 @@ static func from_chart(chart: Script) -> RhythmSong:
 	var song := RhythmSong.new()
 	song.fast_stream = load(data.FAST_MUSIC)
 	song.slow_stream = load(data.SLOW_MUSIC)
+	song.fast_bpm = data.FAST_BPM
+	song.fast_offset = data.FAST_OFFSET
+	song.slow_bpm = data.SLOW_BPM
+	song.slow_offset = data.SLOW_OFFSET
 	song.fast_map = build_map(data.FAST_MAP, data.FAST_BPM, data.FAST_OFFSET)
 	song.slow_map = build_map(data.SLOW_MAP, data.SLOW_BPM, data.SLOW_OFFSET)
 	return song

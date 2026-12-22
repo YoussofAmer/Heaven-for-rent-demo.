@@ -19,6 +19,7 @@ var _drift_samples := 0
 ## The most the slow track was ever out of step with its notes, in seconds.
 var _slow_error := 0.0
 var _slow_samples := 0
+var _breath_taken := false
 
 @onready var _game: RhythmGame = preload("res://scenes/rhythm_game.tscn").instantiate()
 
@@ -28,6 +29,7 @@ func _ready() -> void:
 	_game.manager.note_hit.connect(
 			func(note: RhythmNote, _judgement: RhythmManager.Judgement) -> void: _hits.append(note))
 	_game.manager.note_missed.connect(func(_note: RhythmNote) -> void: _misses += 1)
+	_game.manager.note_spawned.connect(_on_note_spawned)
 	_game.manager.map_changed.connect(
 			func(_is_slow: bool) -> void: _changes.append(_game.manager.clock.time))
 	await _test_breath()
@@ -45,7 +47,7 @@ func _process(_delta: float) -> void:
 	if now > 1.0 and manager.clock.player.playing:
 		_drift_total += absf(manager.clock.get_audio_time() - now)
 		_drift_samples += 1
-	if manager.is_breathing() and now > _changes[0] + 1.0:
+	if _changes.size() == 1 and now > _changes[0] + 1.0 and now < _changes[0] + 14.0:
 		_slow_error = maxf(_slow_error, absf(manager.clock.player.get_playback_position()
 				- manager.slow_player.get_playback_position() - manager._slow_shift))
 		_slow_samples += 1
@@ -53,12 +55,23 @@ func _process(_delta: float) -> void:
 				"only the slow track is heard during a breath")
 	if not _bot_enabled:
 		return
-	if _changes.is_empty() and now >= BREATH_AT:
+	if not _breath_taken and now >= BREATH_AT:
+		_breath_taken = true
+		var on_screen := manager._active.duplicate()
 		manager.take_a_breath()
 		manager.take_a_breath()  # The second call must be ignored.
+		_check(on_screen and manager._active == on_screen, "a breath keeps the notes on screen")
 	for note: RhythmNote in manager._active.duplicate():
 		if note.time_position <= now:
 			manager.press_button(note.button_id)
+
+
+## Notes must scroll in from the top, even when the map changes.
+func _on_note_spawned(note: RhythmNote) -> void:
+	var manager := _game.manager
+	if _breath_taken:
+		var lead := note.time_position - manager.clock.time
+		_check(lead > manager.approach_time - 0.1, "no note pops up part way down (%.2fs)" % lead)
 
 
 func _test_breath() -> void:
@@ -77,9 +90,13 @@ func _test_breath() -> void:
 	_check(_changes.size() == 2, "the map changes twice (%d)" % _changes.size())
 	if _changes.size() != 2:
 		return
-	var start := _changes[0]
+	# The manager keeps the times of the last breath. Fast beats are 0.25 seconds apart.
+	var start := _game.manager._breath_start
+	_check(is_equal_approx(start, snappedf(start, 0.25)), "the breath starts on a beat (%.3fs)" % start)
+	# Headless audio moves in steps of up to 0.1 seconds, so the change can be that late.
+	_check(absf(_changes[0] - start) < 0.12, "the map changes on time (%.3fs)" % _changes[0])
 	var end := start + RhythmManager.BREATH_DURATION
-	_check(absf(_changes[1] - end) < 0.05, "a breath lasts 15s (%.3fs)" % (_changes[1] - start))
+	_check(absf(_changes[1] - end) < 0.12, "a breath lasts 15s (%.3fs)" % (_changes[1] - start))
 	for note in _hits:
 		var in_breath := note.time_position >= start and note.time_position < end
 		_check(note.button_id == (2 if in_breath else 1), "right map at %.2fs" % note.time_position)
@@ -94,6 +111,7 @@ func _test_breath() -> void:
 ## The song ends during the breath, while more slow notes are still to come.
 func _test_breath_at_end() -> void:
 	_changes.clear()
+	_breath_taken = false
 	_misses = 0
 	await _game.play(_make_song(6.0))
 	_check(_misses == 0, "notes after the end of the song are not misses (%d)" % _misses)
@@ -101,6 +119,7 @@ func _test_breath_at_end() -> void:
 
 func _test_failure() -> void:
 	_bot_enabled = false
+	_breath_taken = false
 	_check(not await _game.play(_make_song(3.0)), "missing every note fails the order")
 	_check(not _game.get_node("Box").visible, "the box closes")
 
@@ -120,6 +139,8 @@ func _make_song(length: float) -> RhythmSong:
 		fast.append([i, 1])
 		if i % 4 == 2:
 			slow.append([i / 2.0, 2])
+	song.fast_bpm = 240.0
+	song.slow_bpm = 120.0
 	song.fast_map = RhythmSong.build_map(fast, 240.0)
 	song.slow_map = RhythmSong.build_map(slow, 120.0)
 	return song
