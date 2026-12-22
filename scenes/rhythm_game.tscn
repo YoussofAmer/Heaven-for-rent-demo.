@@ -1,0 +1,249 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://theme/vn_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/rhythm/rhythm_game.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/rhythm/song_clock.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/rhythm/rhythm_manager.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/rhythm/rhythm_box.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/rhythm/hit_zone.gd" id="6"]
+
+[node name="RhythmGame" type="CanvasLayer"]
+script = ExtResource("2")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+bus = &"Music"
+
+[node name="SongClock" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("3")
+player = NodePath("../Music")
+
+[node name="RhythmManager" type="Node" parent="." node_paths=PackedStringArray("clock")]
+script = ExtResource("4")
+clock = NodePath("../SongClock")
+
+[node name="Box" type="PanelContainer" parent="." node_paths=PackedStringArray("manager")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -590.0
+offset_right = 520.0
+offset_bottom = -40.0
+theme = ExtResource("1")
+script = ExtResource("5")
+manager = NodePath("../RhythmManager")
+
+[node name="Contents" type="HBoxContainer" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="PlayField" type="Control" parent="Box/Contents"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="Lane1" type="ColorRect" parent="Box/Contents/PlayField"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_right = 140.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="Lane2" type="ColorRect" parent="Box/Contents/PlayField"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_right = 300.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="Lane3" type="ColorRect" parent="Box/Contents/PlayField"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_right = 460.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="Lane4" type="ColorRect" parent="Box/Contents/PlayField"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_right = 620.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.05)
+
+[node name="HitZone1" type="Panel" parent="Box/Contents/PlayField"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -86.0
+offset_right = 140.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("6")
+button_id = 1
+
+[node name="Flash" type="ColorRect" parent="Box/Contents/PlayField/HitZone1"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Key" type="Label" parent="Box/Contents/PlayField/HitZone1"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitZone2" type="Panel" parent="Box/Contents/PlayField"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 180.0
+offset_top = -86.0
+offset_right = 300.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("6")
+button_id = 2
+
+[node name="Flash" type="ColorRect" parent="Box/Contents/PlayField/HitZone2"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Key" type="Label" parent="Box/Contents/PlayField/HitZone2"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitZone3" type="Panel" parent="Box/Contents/PlayField"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 340.0
+offset_top = -86.0
+offset_right = 460.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("6")
+button_id = 3
+
+[node name="Flash" type="ColorRect" parent="Box/Contents/PlayField/HitZone3"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Key" type="Label" parent="Box/Contents/PlayField/HitZone3"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitZone4" type="Panel" parent="Box/Contents/PlayField"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 500.0
+offset_top = -86.0
+offset_right = 620.0
+offset_bottom = -16.0
+mouse_filter = 2
+script = ExtResource("6")
+button_id = 4
+
+[node name="Flash" type="ColorRect" parent="Box/Contents/PlayField/HitZone4"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Key" type="Label" parent="Box/Contents/PlayField/HitZone4"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Notes" type="Control" parent="Box/Contents/PlayField"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Sidebar" type="VBoxContainer" parent="Box/Contents"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Accuracy" type="Label" parent="Box/Contents/Sidebar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="Combo" type="Label" parent="Box/Contents/Sidebar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="Judgement" type="Label" parent="Box/Contents/Sidebar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Box/Contents/Sidebar"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BreathButton" type="Button" parent="Box/Contents/Sidebar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 26
+text = "Take a breath"
+
+[node name="Result" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 90
+horizontal_alignment = 1
+vertical_alignment = 1

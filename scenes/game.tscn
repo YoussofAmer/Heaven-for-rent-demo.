@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://theme/vn_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/stage.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/text_box.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/rhythm_game.tscn" id="5"]
+
+[node name="Game" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Black" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Stage" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Back" type="TextureRect" parent="Stage"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Front" type="TextureRect" parent="Stage"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Characters" type="Control" parent="Stage"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TextBox" type="PanelContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 160.0
+offset_top = -350.0
+offset_right = -160.0
+offset_bottom = -80.0
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="Lines" type="VBoxContainer" parent="UI/TextBox"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpeakerName" type="Label" parent="UI/TextBox/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+
+[node name="DialogueText" type="RichTextLabel" parent="UI/TextBox/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+
+[node name="ContinueIndicator" type="Label" parent="UI/TextBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+text = "▼"
+theme_override_font_sizes/font_size = 26
+
+[node name="QuickMenu" type="HBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -66.0
+offset_bottom = -14.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Auto" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+text = "Auto"
+
+[node name="Skip" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+toggle_mode = true
+text = "Skip"
+
+[node name="Log" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Log"
+
+[node name="Save" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Save"
+
+[node name="Load" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Load"
+
+[node name="Settings" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Settings"
+
+[node name="Menu" type="Button" parent="UI/QuickMenu"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 22
+text = "Menu"
+
+[node name="Choices" type="VBoxContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 0.68
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RhythmGame" parent="." instance=ExtResource("5")]
+
+[node name="Menus" type="CanvasLayer" parent="."]
+layer = 10

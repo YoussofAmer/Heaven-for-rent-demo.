@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://theme/vn_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe.svg" id="3"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="GameTitle" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 130.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 120
+theme_override_colors/font_outline_color = Color(0.16, 0.15, 0.26, 1)
+theme_override_constants/outline_size = 24
+text = "Game Title"
+horizontal_alignment = 1
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -120.0
+offset_right = 220.0
+offset_bottom = 320.0
+theme_override_constants/separation = 16
+
+[node name="NewGame" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+text = "New Game"
+
+[node name="Continue" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+text = "Continue"
+
+[node name="LoadGame" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+text = "Load"
+
+[node name="Settings" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+text = "Settings"
+
+[node name="Quit" type="Button" parent="Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+text = "Quit"

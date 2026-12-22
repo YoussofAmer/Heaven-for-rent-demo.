@@ -1,0 +1,102 @@
+# Barista visual novel with a rhythm game (Godot 4.8)
+
+Customers talk, order, and you brew their coffee in a four-button rhythm game. Press F5 to play the first customer, a tired mailman.
+
+- **Dialogue:** `story/01_mailman.txt`
+- **Rhythm chart:** `songs/tired_mailman.gd`
+- **Placeholder art and music:** `assets/`
+
+## Controls
+
+| Action | Input |
+| --- | --- |
+| Advance | Click, Space, Enter, gamepad A |
+| Skip (hold) | Ctrl, right shoulder |
+| Hide the text box | Right click, H, gamepad Y |
+| History | Mouse wheel up, L, left shoulder |
+| Save menu, close a menu | Esc, gamepad B |
+| Rhythm buttons 1 to 4 | D F J K, or Left Down Up Right. Gamepad: D-pad left, D-pad down, X, B |
+| Take a breath | Space, left shoulder |
+
+## Writing a story
+
+Every `.txt` file in `story/` is loaded, and a new game begins at the label `start`. Labels are shared, so files can jump to each other.
+
+| Syntax | What it does |
+| --- | --- |
+| `# note` | Comment |
+| `=== name` | Label to jump to |
+| `The rain stops.` | Narration |
+| `mailman: Hello!` | Dialogue |
+| `mailman [happy]: Hello!` | Dialogue with a new expression |
+| `> Note: like this` | Narration that would otherwise look like dialogue |
+| `* Go home -> home` | Choice. Consecutive `*` lines form one menu |
+| `* Go home {if trust >= 2} -> home` | Choice shown only when the condition is true |
+| `@bg cafe 1.0` | Change background, with optional fade seconds. `@bg black` clears it |
+| `@show mailman happy left` | Show or move a character. Positions: `far_left`, `left`, `center`, `right`, `far_right` |
+| `@hide mailman` | Remove a character |
+| `@music calm`, `@music stop` | Crossfade or stop the music |
+| `@sfx chime` | Play a sound |
+| `@wait 1.5` | Pause for some seconds |
+| `@order tired_mailman` | Play the rhythm game with `songs/tired_mailman.gd`. Sets `order_success` (true or false) and `order_accuracy` (0 to 100) |
+| `@shake` | Shake the screen |
+| `@var trust = 0` | Declare a variable and its starting value |
+| `@set trust += 1` | Change a variable (`=`, `+=`, `-=`) |
+| `@if trust >= 2 -> label` | Jump when the condition is true |
+| `@jump label` | Jump |
+| `@end` | Return to the title screen |
+
+Text can use BBCode (`[i]`, `[b]`, `[color=red]`) and show variables with `{trust}`.
+
+## The rhythm game
+
+### Charts
+
+A chart has two maps for the same song. Each note is `[beat, button]` or `[beat, button, ACCENT]`:
+
+    const FAST_BPM := 140.0
+    const SLOW_BPM := 70.0
+
+    const FAST_MAP := [
+        [4, 1, ACCENT], [5, 3], [6, 2],          # quarter notes
+        [68, 1], [68.25, 3], [68.5, 2],          # 16th notes
+        [72, 4], [72.333, 3], [72.667, 2],       # triplet
+    ]
+    const SLOW_MAP := [
+        [2, 1, ACCENT], [3, 3], [4, 2],
+    ]
+
+Beats become seconds with `OFFSET + beat * 60 / BPM`. A breath can start at any time, so `SLOW_MAP` must cover the whole song. Keep `SLOW_BPM` at half of `FAST_BPM` so its notes stay on the music's beat.
+
+### Using your own track
+
+1. Put the audio in `assets/music/`, with looping turned off in its import settings.
+2. Copy `songs/tired_mailman.gd`, then set `MUSIC`, `FAST_BPM`, `SLOW_BPM` and `OFFSET` (seconds of audio before the first beat).
+3. Rewrite both maps, and start it from the story with `@order <file name>`.
+
+### Rules
+
+- `take_a_breath()` swaps to the slow map for 15 seconds of song time, then returns to the fast map. The music keeps its speed. Calling it during a breath does nothing.
+- The order succeeds at 60% accuracy. Change **Success Accuracy** and **Approach Time** on the `RhythmManager` node in `scenes/rhythm_game.tscn`; the timing windows are constants in its script.
+
+## Adding content
+
+Assets are found by file name, with no registration needed.
+
+- **Background:** `assets/backgrounds/<name>.png` (or webp, jpg, svg), 1920x1080
+- **Music and sounds:** `assets/music/<name>.ogg`, `assets/sfx/<name>.wav` (or ogg, mp3, wav)
+- **Character:** duplicate `characters/mailman.tres` as `characters/<id>.tres`, set the name and colour, then add portraits as `assets/characters/<id>/<expression>.png`. `@show` uses `neutral` when no expression is given.
+- **Look of the UI:** `theme/vn_theme.tres`
+- **Title:** the project name in Project Settings
+
+## Testing
+
+Story mistakes, such as a missing label or image, appear as errors in the Debugger with the file and line. To check everything at once, open `tests/test_story.tscn` and press F6, or run:
+
+    godot --headless --path . res://tests/test_story.tscn
+
+`tests/test_rhythm.tscn` checks the timing, the breath and the result. It takes about 30 seconds.
+
+## Exporting
+
+Godot does not export `.txt` files by default. The included Windows preset already adds them. For any other platform, put `story/*.txt` in the preset's **Resources > Filters to export non-resource files**.

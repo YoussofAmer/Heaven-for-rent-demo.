@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://theme/vn_theme.tres" id="1"]
+[ext_resource type="Script" path="res://scripts/settings_menu.gd" id="2"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 260.0
+offset_top = 70.0
+offset_right = -260.0
+offset_bottom = -70.0
+
+[node name="Rows" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Heading" type="Label" parent="Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+text = "Settings"
+
+[node name="Options" type="GridContainer" parent="Panel/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/h_separation = 60
+theme_override_constants/v_separation = 30
+columns = 2
+
+[node name="TextSpeedLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Text speed"
+
+[node name="TextSpeed" type="HSlider" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 10.0
+max_value = 150.0
+step = 5.0
+
+[node name="AutoDelayLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Auto-play delay"
+
+[node name="AutoDelay" type="HSlider" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 5.0
+step = 0.25
+
+[node name="MusicVolumeLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Music volume"
+
+[node name="MusicVolume" type="HSlider" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+
+[node name="SfxVolumeLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Sound volume"
+
+[node name="SfxVolume" type="HSlider" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+
+[node name="SkipUnseenLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Skip unread text"
+
+[node name="SkipUnseen" type="CheckButton" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="FullscreenLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="Fullscreen" type="CheckButton" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Close" type="Button" parent="Panel/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 70)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Close"

@@ -1,0 +1,107 @@
+extends Node
+## Plays a silent 20-second song with a perfect bot and checks timing, the breath and the
+## result. It runs in real time. Run with:
+##   godot --headless --path . res://tests/test_rhythm.tscn
+## Add "--max-fps 30" to check that a low frame rate changes nothing.
+
+const SONG_LENGTH := 20.0
+## Falls between two notes, so the swap does not remove one that is due.
+const BREATH_AT := 2.12
+
+var _failures := 0
+var _bot_enabled := true
+var _hits: Array[RhythmNote] = []
+var _misses := 0
+## Song times at which the beatmap changed.
+var _changes: Array[float] = []
+var _drift_total := 0.0
+var _drift_samples := 0
+
+@onready var _game: RhythmGame = preload("res://scenes/rhythm_game.tscn").instantiate()
+
+
+func _ready() -> void:
+	add_child(_game)
+	_game.manager.note_hit.connect(
+			func(note: RhythmNote, _judgement: RhythmManager.Judgement) -> void: _hits.append(note))
+	_game.manager.note_missed.connect(func(_note: RhythmNote) -> void: _misses += 1)
+	_game.manager.map_changed.connect(
+			func(_is_slow: bool) -> void: _changes.append(_game.manager.clock.time))
+	await _test_breath()
+	await _test_failure()
+	print("FAILED: %d" % _failures if _failures else "All rhythm tests passed.")
+	get_tree().quit(1 if _failures else 0)
+
+
+func _process(_delta: float) -> void:
+	var manager := _game.manager
+	if manager.state != RhythmManager.State.PLAYING:
+		return
+	var now := manager.clock.update()
+	if now > 1.0 and manager.clock.player.playing:
+		_drift_total += absf(manager.clock.get_audio_time() - now)
+		_drift_samples += 1
+	if not _bot_enabled:
+		return
+	if _changes.is_empty() and now >= BREATH_AT:
+		manager.take_a_breath()
+		manager.take_a_breath()  # The second call must be ignored.
+	for note: RhythmNote in manager._active.duplicate():
+		if note.time_position <= now:
+			manager.press_button(note.button_id)
+
+
+func _test_breath() -> void:
+	# Fast notes use button 1 and slow notes button 2, so hits show which map was active.
+	var song := _make_song(SONG_LENGTH)
+	var success := await _game.play(song)
+	_check(success, "a perfect run succeeds")
+	_check(_misses == 0, "a perfect run has no misses (%d)" % _misses)
+	# An average, because single audio readings jitter.
+	var drift := _drift_total / maxi(_drift_samples, 1)
+	_check(_drift_samples > 0 and drift < 0.02, "the clock follows the audio (off by %.3fs)" % drift)
+	_check(_changes.size() == 2, "the map changes twice (%d)" % _changes.size())
+	if _changes.size() != 2:
+		return
+	var start := _changes[0]
+	var end := start + RhythmManager.BREATH_DURATION
+	_check(absf(_changes[1] - end) < 0.05, "a breath lasts 15s (%.3fs)" % (_changes[1] - start))
+	for note in _hits:
+		var in_breath := note.time_position >= start and note.time_position < end
+		_check(note.button_id == (2 if in_breath else 1), "right map at %.2fs" % note.time_position)
+	var expected := song.fast_map.filter(func(note: RhythmNote) -> bool:
+		return note.time_position < start or note.time_position >= end).size()
+	var fast_hits := _hits.filter(func(note: RhythmNote) -> bool: return note.button_id == 1).size()
+	_check(fast_hits == expected, "no fast notes are lost (%d of %d)" % [fast_hits, expected])
+	print("breath %.3fs, average drift %.4fs, %d hits" % [_changes[1] - start, drift, _hits.size()])
+
+
+func _test_failure() -> void:
+	_bot_enabled = false
+	_check(not await _game.play(_make_song(3.0)), "missing every note fails the order")
+	_check(not _game.get_node("Box").visible, "the box closes")
+
+
+func _make_song(length: float) -> RhythmSong:
+	var song := RhythmSong.new()
+	var silence := AudioStreamWAV.new()
+	silence.mix_rate = 22050
+	var data := PackedByteArray()
+	data.resize(int(length * 22050))
+	silence.data = data
+	song.stream = silence
+	var fast: Array = []
+	var slow: Array = []
+	for i in range(2, int(length * 4) - 2):
+		fast.append([i, 1])
+		if i % 4 == 2:
+			slow.append([i / 2.0, 2])
+	song.fast_map = RhythmSong.build_map(fast, 240.0)
+	song.slow_map = RhythmSong.build_map(slow, 120.0)
+	return song
+
+
+func _check(passed: bool, what: String) -> void:
+	if not passed:
+		_failures += 1
+		printerr("FAIL: " + what)

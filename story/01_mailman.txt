@@ -1,0 +1,52 @@
+# The first customer. The syntax is explained in README.md.
+# Every .txt file in this folder is loaded, and the game begins at "start".
+
+@var kind = false
+
+=== start
+@bg cafe
+@music calm
+Past midnight. The neon hums louder than the customers do.
+@sfx chime
+@show mailman neutral center
+mailman: ...You're open. Oh, thank goodness.
+mailman [sad]: Sorry. I'm a mailman. A very, very tired mailman.
+mailman: Four hundred letters today, and every one of them was uphill.
+* "Sit down. It's quiet tonight." -> sit
+* "What can I get you?" -> order
+
+=== sit
+@set kind = true
+mailman [happy]: You have no idea how good that sounds.
+@jump order
+
+=== order
+mailman [neutral]: One coffee, please. Strong enough to deliver itself.
+you: Coming right up.
+# Plays songs/tired_mailman.gd, then sets order_success and order_accuracy.
+@order tired_mailman
+@music calm
+@if order_success -> served
+@jump spilled
+
+=== served
+mailman [happy]: Oh. Oh, that's [i]good[/i]. I can feel my feet again.
+@if kind -> regular
+mailman: Keep the change. I've got letters to carry.
+@jump closing
+
+=== regular
+mailman: Same seat tomorrow? You're the first person to offer me one.
+@jump closing
+
+=== spilled
+@shake
+mailman [sad]: Most of it is on the counter.
+mailman [neutral]: ...I'll drink what's left. I've had worse at the depot.
+@jump closing
+
+=== closing
+@hide mailman
+The door chimes, and the street takes him back.
+> Brew quality: {order_accuracy}%
+@end
