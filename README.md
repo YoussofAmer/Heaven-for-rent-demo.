@@ -8,7 +8,7 @@ Customers talk, order, and you brew their coffee in a four-button rhythm game. P
 
 ## Download and play
 
-**[Download for Windows](https://github.com/YoussofAmer/Heaven-for-rent-demo./raw/main/builds/Heaven_for_rent_windows.zip)** (64-bit). Unzip it and open `Heaven_for_rent.exe`. You do not need Godot. If Windows warns about an unknown publisher, choose **More info > Run anyway**.
+**[Download for Windows](https://github.com/YoussofAmer/Heaven-for-rent-demo./releases/latest/download/Heaven_for_rent_windows.zip)** (64-bit). Unzip it and open `Heaven_for_rent.exe`. You do not need Godot. If Windows warns about an unknown publisher, choose **More info > Run anyway**.
 
 ## Controls
 

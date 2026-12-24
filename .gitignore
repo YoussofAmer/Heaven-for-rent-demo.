@@ -2,7 +2,7 @@
 .godot/
 /android/
 
-# Local exports. The download is builds/Heaven_for_rent_windows.zip.
+# Local exports. The download is on the GitHub Releases page.
 /*.exe
 /*.pck
 
