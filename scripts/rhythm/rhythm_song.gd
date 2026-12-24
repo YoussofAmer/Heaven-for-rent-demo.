@@ -1,6 +1,6 @@
 class_name RhythmSong
 extends Resource
-## A fast and a slow track, each with its own beatmap. Charts are written in beats (see songs/tired_mailman.gd)
+## A fast and a slow track, each with its own beatmap. Charts are written in beats (see songs/tired_reaper.gd)
 ## and converted to seconds here.
 
 @export var fast_stream: AudioStream
@@ -30,12 +30,14 @@ static func from_chart(chart: Script) -> RhythmSong:
 	return song
 
 
-## Converts [beat, button] or [beat, button, type] rows into notes sorted by time.
+## Converts [beat, button], [beat, button, type] or [beat, button, HOLD, beats to hold] rows
+## into notes sorted by time.
 static func build_map(rows: Array, bpm: float, offset := 0.0) -> Array[RhythmNote]:
 	var notes: Array[RhythmNote] = []
 	for row: Array in rows:
 		var type: RhythmNote.Type = row[2] if row.size() > 2 else RhythmNote.Type.TAP
-		notes.append(RhythmNote.new(offset + row[0] * 60.0 / bpm, row[1], type))
+		var duration: float = row[3] * 60.0 / bpm if row.size() > 3 else 0.0
+		notes.append(RhythmNote.new(offset + row[0] * 60.0 / bpm, row[1], type, duration))
 	notes.sort_custom(func(a: RhythmNote, b: RhythmNote) -> bool:
 		return a.time_position < b.time_position)
 	return notes
@@ -60,6 +62,14 @@ static func _get_map_errors(
 	for note in map:
 		if note.button_id < 1 or note.button_id > 4:
 			errors.append("%s has a note on button %d" % [map_name, note.button_id])
-		if note.time_position < 0.0 or (stream and note.time_position > stream.get_length()):
+		if note.is_hold() != (note.duration > 0.0):
+			errors.append("%s has a note at %.2fs that needs both HOLD and a length" % [map_name, note.time_position])
+		for other in map:
+			if (other != note and other.button_id == note.button_id
+					and other.time_position >= note.time_position
+					and other.time_position <= note.get_end_time()):
+				errors.append("%s has overlapping notes on button %d at %.2fs" % [
+						map_name, note.button_id, other.time_position])
+		if note.time_position < 0.0 or (stream and note.get_end_time() > stream.get_length()):
 			errors.append("%s has a note at %.2fs, outside the music" % [map_name, note.time_position])
 	return errors

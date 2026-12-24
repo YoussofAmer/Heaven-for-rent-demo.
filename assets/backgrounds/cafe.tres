@@ -1,0 +1,95 @@
+[gd_resource type="AnimatedTexture" load_steps=31 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/00.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/02.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/04.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/05.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/06.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/07.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/08.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/09.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/10.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/11.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/12.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/13.png" id="14"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/14.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/15.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/16.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/17.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/18.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/19.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/20.png" id="21"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/21.png" id="22"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/22.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/23.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/24.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/25.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/26.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/27.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/28.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe_frames/29.png" id="30"]
+
+[resource]
+frames = 30
+frame_0/texture = ExtResource("1")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("2")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("3")
+frame_2/duration = 0.1
+frame_3/texture = ExtResource("4")
+frame_3/duration = 0.1
+frame_4/texture = ExtResource("5")
+frame_4/duration = 0.1
+frame_5/texture = ExtResource("6")
+frame_5/duration = 0.1
+frame_6/texture = ExtResource("7")
+frame_6/duration = 0.1
+frame_7/texture = ExtResource("8")
+frame_7/duration = 0.1
+frame_8/texture = ExtResource("9")
+frame_8/duration = 0.1
+frame_9/texture = ExtResource("10")
+frame_9/duration = 0.1
+frame_10/texture = ExtResource("11")
+frame_10/duration = 0.1
+frame_11/texture = ExtResource("12")
+frame_11/duration = 0.1
+frame_12/texture = ExtResource("13")
+frame_12/duration = 0.1
+frame_13/texture = ExtResource("14")
+frame_13/duration = 0.1
+frame_14/texture = ExtResource("15")
+frame_14/duration = 0.1
+frame_15/texture = ExtResource("16")
+frame_15/duration = 0.1
+frame_16/texture = ExtResource("17")
+frame_16/duration = 0.1
+frame_17/texture = ExtResource("18")
+frame_17/duration = 0.1
+frame_18/texture = ExtResource("19")
+frame_18/duration = 0.1
+frame_19/texture = ExtResource("20")
+frame_19/duration = 0.1
+frame_20/texture = ExtResource("21")
+frame_20/duration = 0.1
+frame_21/texture = ExtResource("22")
+frame_21/duration = 0.1
+frame_22/texture = ExtResource("23")
+frame_22/duration = 0.1
+frame_23/texture = ExtResource("24")
+frame_23/duration = 0.1
+frame_24/texture = ExtResource("25")
+frame_24/duration = 0.1
+frame_25/texture = ExtResource("26")
+frame_25/duration = 0.1
+frame_26/texture = ExtResource("27")
+frame_26/duration = 0.1
+frame_27/texture = ExtResource("28")
+frame_27/duration = 0.1
+frame_28/texture = ExtResource("29")
+frame_28/duration = 0.1
+frame_29/texture = ExtResource("30")
+frame_29/duration = 0.1

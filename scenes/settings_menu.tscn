@@ -115,6 +115,15 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 
+[node name="VSyncLabel" type="Label" parent="Panel/Rows/Options"]
+layout_mode = 2
+text = "V-Sync"
+
+[node name="VSync" type="CheckButton" parent="Panel/Rows/Options"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
 [node name="Close" type="Button" parent="Panel/Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(260, 70)

@@ -13,6 +13,7 @@ var settings: Dictionary = {
 	"sfx_volume": 0.8,
 	"skip_unseen": false,
 	"fullscreen": false,
+	"vsync": false,  # Off, because it can lower the frame rate in a window. See README.md.
 }
 
 var _seen: Dictionary = {}
@@ -39,6 +40,9 @@ func apply_settings() -> void:
 	var is_fullscreen := window.mode == Window.MODE_FULLSCREEN
 	if settings.fullscreen != is_fullscreen:
 		window.mode = Window.MODE_FULLSCREEN if settings.fullscreen else Window.MODE_WINDOWED
+	var vsync := DisplayServer.VSYNC_ENABLED if settings.vsync else DisplayServer.VSYNC_DISABLED
+	if DisplayServer.window_get_vsync_mode() != vsync:
+		DisplayServer.window_set_vsync_mode(vsync)
 
 
 func has_seen(text: String) -> bool:

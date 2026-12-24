@@ -4,6 +4,9 @@ extends PanelContainer
 
 const NOTE_SIZE := Vector2(110, 22)
 const ACCENT_COLOR := Color("ffd34d")
+## The bar behind a note that must be held.
+const TRAIL_WIDTH := 70.0
+const TRAIL_ALPHA := 0.45
 const BREATH_BORDER := Color("7fd8ff")
 const OPEN_TIME := 0.35
 const RESULT_TIME := 1.8
@@ -27,6 +30,7 @@ func _ready() -> void:
 	manager.note_spawned.connect(_on_note_spawned)
 	manager.note_hit.connect(_on_note_hit)
 	manager.note_missed.connect(_on_note_missed)
+	manager.hold_ended.connect(_on_hold_ended)
 	manager.button_pressed.connect(func(id: int) -> void: _zones[id - 1].show_press())
 	manager.breath_taken.connect(_fade_border.bind(BREATH_BORDER))
 	manager.map_changed.connect(_on_map_changed)
@@ -83,9 +87,18 @@ func close(success: bool) -> void:
 
 func _place_note(note: RhythmNote) -> void:
 	var zone := _zones[note.button_id - 1]
-	var progress := 1.0 - (note.time_position - manager.clock.time) / manager.approach_time
+	var now := manager.clock.time
+	# While held, the note waits in the hit zone and its trail runs down into it.
+	var start := maxf(note.time_position, now) if manager.is_held(note) else note.time_position
 	var target := zone.position + zone.size / 2.0
-	_note_views[note].position = Vector2(target.x, target.y * progress) - NOTE_SIZE / 2.0
+	var speed := target.y / manager.approach_time
+	var view := _note_views[note]
+	view.position = Vector2(target.x, target.y - (start - now) * speed) - NOTE_SIZE / 2.0
+	if note.is_hold():
+		var trail: ColorRect = view.get_child(0)
+		var length := maxf(0.0, note.get_end_time() - start) * speed
+		trail.size = Vector2(TRAIL_WIDTH, length)
+		trail.position = Vector2((NOTE_SIZE.x - TRAIL_WIDTH) / 2.0, -length)
 
 
 func _on_note_spawned(note: RhythmNote) -> void:
@@ -95,6 +108,11 @@ func _on_note_spawned(note: RhythmNote) -> void:
 	if note.type == RhythmNote.Type.ACCENT:
 		view.color = ACCENT_COLOR
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if note.is_hold():
+		var trail := ColorRect.new()
+		trail.color = Color(view.color, TRAIL_ALPHA)
+		trail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		view.add_child(trail)
 	_notes.add_child(view)
 	_note_views[note] = view
 	_place_note(note)
@@ -102,14 +120,23 @@ func _on_note_spawned(note: RhythmNote) -> void:
 
 func _on_note_hit(note: RhythmNote, judgement: RhythmManager.Judgement) -> void:
 	var is_perfect := judgement == RhythmManager.Judgement.PERFECT
-	_remove_note(note)
-	_zones[note.button_id - 1].show_hit(is_perfect)
+	if note.is_hold():
+		_zones[note.button_id - 1].set_held(true)
+	else:
+		_remove_note(note)
+		_zones[note.button_id - 1].show_hit(is_perfect)
 	_show_judgement("PERFECT" if is_perfect else "GOOD", ACCENT_COLOR if is_perfect else Color.WHITE)
 
 
 func _on_note_missed(note: RhythmNote) -> void:
 	_remove_note(note)
 	_show_judgement("MISS", Color("ff5d5d"))
+
+
+func _on_hold_ended(note: RhythmNote, completed: bool) -> void:
+	_remove_note(note)
+	_zones[note.button_id - 1].set_held(false)
+	_show_judgement("HELD" if completed else "LET GO", ACCENT_COLOR if completed else Color("ff5d5d"))
 
 
 func _on_map_changed(is_slow: bool) -> void:

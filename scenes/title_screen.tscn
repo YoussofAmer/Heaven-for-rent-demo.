@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" path="res://theme/vn_theme.tres" id="1"]
 [ext_resource type="Script" path="res://scripts/title_screen.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/cafe.tres" id="3"]
 
 [node name="TitleScreen" type="Control"]
 layout_mode = 3
@@ -13,6 +13,7 @@ theme = ExtResource("1")
 script = ExtResource("2")
 
 [node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

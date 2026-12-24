@@ -3,11 +3,13 @@ extends RefCounted
 ## Finds assets by name, so story scripts can say "@bg office" instead of a full path.
 
 const IMAGE_TYPES: PackedStringArray = ["png", "webp", "jpg", "svg"]
+## A .tres is an AnimatedTexture, and wins over a still image of the same name.
+const BACKGROUND_TYPES: PackedStringArray = ["tres", "png", "webp", "jpg", "svg"]
 const AUDIO_TYPES: PackedStringArray = ["ogg", "mp3", "wav"]
 
 
 static func background(id: String) -> String:
-	return _find("res://assets/backgrounds/" + id, IMAGE_TYPES)
+	return _find("res://assets/backgrounds/" + id, BACKGROUND_TYPES)
 
 
 static func portrait(character: String, expression: String) -> String:

@@ -1,3 +1,10 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Local exports. The download is builds/Heaven_for_rent_windows.zip.
+/*.exe
+/*.pck
+
+# Windows folder settings
+desktop.ini

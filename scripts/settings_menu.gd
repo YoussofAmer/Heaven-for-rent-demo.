@@ -10,6 +10,7 @@ func _ready() -> void:
 	_bind_slider(%SfxVolume, "sfx_volume")
 	_bind_toggle(%SkipUnseen, "skip_unseen")
 	_bind_toggle(%Fullscreen, "fullscreen")
+	_bind_toggle(%VSync, "vsync")
 
 
 func _exit_tree() -> void:
