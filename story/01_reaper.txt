@@ -11,19 +11,21 @@ It's as if it's caught in *something*...
 @sfx chime
 @show reaper neutral center
 Customer: ...You're open. Oh, thank goodness.
-reaper [sad]: Sorry. I'm a reaper. A very, very tired reaper.
-reaper: Four hundred letters today, and every one of them was *uphill*.
+Customer [sad]: Could I trouble you for a cup? It's been a long day of *harvesting*.
+You: You...
+You: You definately sound tired, judging from the sound of your voice.
+Customer: Heh...Here I thought I was sounding energetic.
 * "Sit down. It's quiet tonight." -> sit
 * "What can I get you?" -> order
 
 === sit
 @set kind = true
-reaper [happy]: You have no idea how good that sounds.
+Customer [happy]: You have no idea how good that sounds.
 @jump order
 
 === order
-reaper [neutral]: One coffee, please. Strong enough to deliver itself.
-you: Coming right up.
+reaper [neutral]: One coffee, black.
+You: Coming right up.
 # Plays songs/tired_reaper.gd, then sets order_success and order_accuracy.
 @order tired_reaper
 @music cafe_theme
@@ -31,9 +33,24 @@ you: Coming right up.
 @jump spilled
 
 === served
-reaper [happy]: Oh. Oh, that's [i]good[/i]. I can feel my feet again.
+Customer [happy]: Oh. Oh, that's [i]good[/i]. I can feel my feet again.
+You: You mentioned *harvesting*, I assume you work as a farmer?
+Customer: Hohoho...In a sense I guess.
+Reaper: I'm a Grim Reaper, I harvest *souls* and lead them on their way to here.
+You: Ah, apologies
+Reaper: It's ok, it tends to happen more often than not. It's on me for keeping it down low, since when I mention my work, it tends to bum people out.
+You: Oh no, I think it's a noble line of work.
+Reaper: Noble? You really think it's noble? Honest sure, but noble?
+You: Yeah...I mean you guys are out *backbone* in society right? Pun intended.
+Reaper: HAHAHAHA good one. I guess so, I love what I do. I remember I was a *lost soul* once. I wouldn't wish it on anyone.
+You: What was it like being a lost soul?
+Reaper: It's been a while so I don't remember much, but I remember it feeling *numb*. 
+Reaper: Like belonging to nothing was too much for me to handle...so at some point you just stop feeling. Why feel anything if there's nothing for you?
+You: I see...I honestly relate to that feeling nowadays.
+Reaper: You'll *find your place* one day, we all do.
 @if kind -> regular
-reaper: Keep the change. I've got letters to carry.
+ 
+
 @jump closing
 
 === regular

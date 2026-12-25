@@ -12,8 +12,8 @@ config_version=5
 
 config/name="Heaven_for_rent"
 run/main_scene="res://scenes/title_screen.tscn"
-run/max_fps=240
 config/features=PackedStringArray("4.8", "Forward Plus")
+run/max_fps=240
 config/icon="res://icon.svg"
 
 [autoload]
