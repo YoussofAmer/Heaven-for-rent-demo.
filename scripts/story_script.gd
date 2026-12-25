@@ -14,7 +14,8 @@ var errors: PackedStringArray = []
 ## Text between two asterisks that touch it, so "* choice" and "2 * 3" are not highlights.
 static var _highlight := RegEx.create_from_string("\\*([^\\s*](?:[^*]*[^\\s*])?)\\*")
 
-var _dialogue := RegEx.create_from_string("^(\\w+)(?:\\s*\\[(\\w+)\\])?:\\s+(.+)$")
+## speaker (shown name) [expression]: text
+var _dialogue := RegEx.create_from_string("^(\\w+)(?:\\s*\\(([^()]+)\\))?(?:\\s*\\[(\\w+)\\])?:\\s+(.+)$")
 var _choice := RegEx.create_from_string("^\\*\\s*(.+?)(?:\\s*\\{if\\s+(.+?)\\})?\\s*->\\s*(\\w+)$")
 var _condition := RegEx.create_from_string("^(.+?)\\s*->\\s*(\\w+)$")
 var _assignment := RegEx.create_from_string("^(\\w+)\\s*(=|\\+=|-=)\\s*(.+)$")
@@ -127,8 +128,9 @@ func _parse_text(line: String, where: String) -> void:
 	_add({
 		"type": "say",
 		"speaker": found.get_string(1) if found else "",
-		"expression": found.get_string(2) if found else "",
-		"text": found.get_string(3) if found else line.trim_prefix(">").strip_edges(),
+		"shown_name": found.get_string(2) if found else "",
+		"expression": found.get_string(3) if found else "",
+		"text": found.get_string(4) if found else line.trim_prefix(">").strip_edges(),
 	}, where)
 
 

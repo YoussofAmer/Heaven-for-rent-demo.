@@ -12,6 +12,7 @@ func _ready() -> void:
 	GameState.save_dir = "user://test_saves"
 	GameState.settings.skip_unseen = true
 	_test_parser()
+	_test_shown_name()
 	_test_highlights()
 	_test_story_files()
 	await _test_save_and_load()
@@ -31,6 +32,18 @@ func _test_parser() -> void:
 	_check(story.commands[2].options.size() == 2, "choices are grouped")
 	_check(story.commands[2].options[0].condition == "a > 0", "choice condition")
 	_check(story.errors.size() == 3, "bad label, command and variable are reported")
+
+
+func _test_shown_name() -> void:
+	var story := StoryScript.new()
+	story.parse("reaper (Customer) [sad]: Hi\nreaper (Customer): Hi\nreaper [sad]: Hi")
+	var hidden := story.commands[0]
+	_check(hidden.speaker == "reaper" and hidden.shown_name == "Customer"
+			and hidden.expression == "sad" and hidden.text == "Hi", "a speaker can have another name")
+	_check(story.commands[1].shown_name == "Customer" and story.commands[1].expression == "",
+			"another name works without an expression")
+	_check(story.commands[2].shown_name == "" and story.commands[2].expression == "sad",
+			"the other name is optional")
 
 
 func _test_highlights() -> void:

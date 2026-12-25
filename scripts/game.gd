@@ -125,6 +125,8 @@ func _say(command: Dictionary) -> void:
 	var text := _fill_in(command.text)
 	var character := VNAssets.character(command.speaker) if command.speaker else null
 	var speaker: String = character.display_name if character else command.speaker
+	if command.shown_name:
+		speaker = command.shown_name
 	var color := character.name_color if character else Color.WHITE
 
 	if command.expression and stage.is_on_stage(command.speaker):

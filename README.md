@@ -33,6 +33,7 @@ Every `.txt` file in `story/` is loaded, and a new game begins at the label `sta
 | `The rain stops.` | Narration |
 | `reaper: Hello!` | Dialogue |
 | `reaper [happy]: Hello!` | Dialogue with a new expression |
+| `reaper (Customer) [sad]: Hello!` | Dialogue under another name, for a character whose identity is still hidden. The expression is optional |
 | `> Note: like this` | Narration that would otherwise look like dialogue |
 | `* Go home -> home` | Choice. Consecutive `*` lines form one menu |
 | `* Go home {if trust >= 2} -> home` | Choice shown only when the condition is true |
